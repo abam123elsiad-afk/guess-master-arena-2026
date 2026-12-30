@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10152d">
+<title>GUESS MASTER</title>
+<style>
+:root{--bg:#10152d;--panel:#1a2242;--panel2:#222d55;--gold:#ffd166;--cyan:#55d6e8;--muted:#aab5d5;--green:#4ade80;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#283768 0,#10152d 48%,#090d1d 100%);color:#fff;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{width:min(100%,520px);margin:auto;padding:18px 15px 34px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 22px}.logo{font-weight:900;letter-spacing:1px;font-size:21px;color:var(--gold)}.pill{background:#26345f;border:1px solid #3c4b7d;border-radius:30px;padding:8px 12px;font-size:12px;color:var(--muted)}
+h1{font-size:29px;margin:8px 0;color:#fff}h2{font-size:20px;margin:0 0 12px}.sub{color:var(--muted);line-height:1.7;font-size:14px;margin:8px 0 20px}
+.card{background:linear-gradient(145deg,rgba(34,45,85,.96),rgba(22,29,58,.98));border:1px solid #354474;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 14px 34px #0003}
+.btn{border:0;border-radius:14px;padding:14px 16px;font-size:16px;font-weight:bold;width:100%;margin:6px 0;cursor:pointer;color:#111827;background:var(--gold)}
+.btn.secondary{background:#314477;color:#fff;border:1px solid #52659c}.btn.cyan{background:var(--cyan)}.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #52659c;background:#101a38;color:white;font-size:17px;margin:7px 0;text-align:center;outline:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.level{background:#26345f;border:1px solid #43578d;border-radius:14px;padding:13px;text-align:center}.level b{display:block;color:var(--gold);margin-bottom:5px}.hidden{display:none!important}.muted{color:var(--muted);font-size:13px;line-height:1.6}.status{padding:11px;border-radius:12px;background:#101a38;color:var(--cyan);text-align:center;margin:10px 0;line-height:1.5}.code{font-size:30px;letter-spacing:6px;color:var(--gold);font-weight:900;text-align:center;padding:10px}.players{display:flex;gap:10px}.player{flex:1;background:#101a38;border-radius:13px;padding:12px;text-align:center}.player strong{display:block;margin-bottom:5px}.turn{border:1px solid var(--gold)}.big{font-size:36px;font-weight:900;color:var(--gold);text-align:center;margin:10px}.row{display:flex;gap:8px}.row>*{flex:1}.smallbtn{padding:11px}.footer{text-align:center;color:#7180a8;font-size:11px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="logo">✦ GUESS MASTER</div><div class="pill" id="conn">● غير متصل بالسيرفر</div></div>
+ <section id="home">
+  <h1>خمن الرقم… واكسب التحدي!</h1><p class="sub">اختار طريقة اللعب وابدأ التحدي. تقدر تلعب لوحدك أو تتحدى صاحبك أونلاين.</p>
+  <div class="card"><h2>🎮 ابدأ اللعب</h2><button class="btn" onclick="show('levels')">اللعب الفردي</button><button class="btn cyan" onclick="show('online')">🌐 اللعب أونلاين</button></div>
+  <div class="grid"><div class="level"><b>🏆 التحدي</b><span class="muted">اختبر ذكاءك</span></div><div class="level"><b>⚡ المنافسة</b><span class="muted">العب مع أصحابك</span></div></div>
+ </section>
+ <section id="levels" class="hidden"><button class="btn secondary smallbtn" onclick="show('home')">رجوع</button><h1>اختار المستوى</h1><div class="grid">
+ <button class="level" onclick="startSolo('السهل',50,5)"><b>السهل</b>1–50 · 5 محاولات</button>
+ <button class="level" onclick="startSolo('الصعب',300,15)"><b>الصعب</b>1–300 · 15 محاولة</button>
+ <button class="level" onclick="startSolo('الصعب جداً',500,20)"><b>الصعب جداً</b>1–500 · 20 محاولة</button>
+ <button class="level" onclick="startSolo('المستحيل',1000,30)"><b>المستحيل</b>1–1000 · 30 محاولة</button></div></section>
+ <section id="solo" class="hidden"><button class="btn secondary smallbtn" onclick="show('home')">القائمة الرئيسية</button><div class="card"><div class="pill" id="soloLevel"></div><h2>خمن الرقم السري</h2><div class="muted" id="soloInfo"></div><input id="guess" type="number" inputmode="numeric" placeholder="اكتب تخمينك هنا"><button class="btn" onclick="guessSolo()">تأكيد التخمين</button><div class="status" id="soloMsg">مستني تخمينك…</div><div class="muted" id="soloTries"></div></div></section>
+ <section id="online" class="hidden"><button class="btn secondary smallbtn" onclick="show('home')">رجوع</button><h1>اللعب أونلاين 🌐</h1><p class="sub">كل تليفون يقدر يكون على إنترنت مختلف. اعمل غرفة وابعث الكود لصاحبك.</p>
+ <div class="card"><h2>👥 غرفة خاصة</h2><input id="name" maxlength="16" placeholder="اسم اللاعب"><button class="btn" onclick="createRoom()">إنشاء غرفة</button><div class="muted" style="text-align:center">— أو ادخل بكود صاحبك —</div><input id="roomCode" maxlength="6" placeholder="كود الغرفة"><button class="btn secondary" onclick="joinRoom()">دخول الغرفة</button><div class="status" id="onlineMsg">اتصل بالسيرفر لإنشاء غرفة أو الانضمام.</div></div>
+ <div class="card"><h2>⚔️ منافسة عشوائية</h2><button class="btn cyan" onclick="quickMatch()">ابحث عن لاعب عشوائي</button><p class="muted">سيتم وضعك في الانتظار حتى يدخل لاعب آخر.</p></div></section>
+ <section id="match" class="hidden"><button class="btn secondary smallbtn" onclick="leaveRoom()">مغادرة الغرفة</button><div class="card"><h2>مباراة أونلاين</h2><div class="muted">كود الغرفة</div><div class="code" id="matchCode">------</div><div class="players"><div class="player" id="p1">أنت<br><span class="muted">بانتظار…</span></div><div class="player" id="p2">الخصم<br><span class="muted">بانتظار لاعب</span></div></div><div class="status" id="matchStatus">بانتظار اتصال اللاعب الآخر…</div><div id="matchGame" class="hidden"><div class="big" id="turnText">دورك</div><div class="muted" id="matchRange"></div><input id="onlineGuess" type="number" inputmode="numeric" placeholder="اكتب تخمينك"><button class="btn" onclick="sendGuess()">إرسال التخمين</button><div class="status" id="matchLog"></div></div></div></section>
+ <div class="footer">GUESS MASTER · نسخة تجريبية قابلة للربط بسيرفر</div>
+</div>
+<script>
+let solo={n:0,left:0,max:0,level:''}, ws=null, room='', playerId='', myTurn=false, onlineMax=100;
+const $=id=>document.getElementById(id);
+function show(id){['home','levels','solo','online','match'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function startSolo(level,max,tries){solo={n:Math.floor(Math.random()*max)+1,left:tries,max,level};$('soloLevel').textContent=level;$('soloInfo').textContent=`رقم من 1 إلى ${max} · المحاولات المتبقية: ${tries}`;$('soloTries').textContent='';$('soloMsg').textContent='ابدأ التخمين!';$('guess').value='';show('solo')}
+function guessSolo(){let v=Number($('guess').value);if(!v||v<1||v>solo.max){$('soloMsg').textContent=`اكتب رقم من 1 إلى ${solo.max}`;return}solo.left--;if(v===solo.n){$('soloMsg').textContent='🎉 برافو! خمنت الرقم صح!';$('soloTries').textContent=`استخدمت ${solo.max? 'محاولاتك المتاحة': ''}`;return}$('soloMsg').textContent=v<solo.n?'⬆️ الرقم السري أكبر':'⬇️ الرقم السري أصغر';$('soloInfo').textContent=`رقم من 1 إلى ${solo.max} · المحاولات المتبقية: ${solo.left}`;$('soloTries').textContent=`المحاولات المتبقية: ${solo.left}`;if(!solo.left)$('soloMsg').textContent=`انتهت المحاولات! الرقم كان ${solo.n}`}
+function connect(){if(ws&&ws.readyState===1)return true;let proto=location.protocol==='https:'?'wss':'ws';try{ws=new WebSocket(`${proto}://${location.host}`)}catch(e){setOnline('تعذر الاتصال. افتح اللعبة من رابط الاستضافة بعد تشغيل السيرفر.');return false}
+ ws.onopen=()=>{$('conn').textContent='● متصل بالسيرفر';$('conn').style.color='#4ade80';setOnline('متصل بالسيرفر. تقدر تنشئ غرفة أو تدخل بكود.')};
+ ws.onclose=()=>{$('conn').textContent='● غير متصل بالسيرفر';$('conn').style.color='#aab5d5';setOnline('انقطع الاتصال بالسيرفر.')};
+ ws.onerror=()=>setOnline('مش قادر أوصل للسيرفر. تأكد إن اللعبة مرفوعة على الاستضافة.');
+ ws.onmessage=e=>handle(JSON.parse(e.data));return false}
+function setOnline(t){$('onlineMsg').textContent=t}
+function send(o){if(ws&&ws.readyState===1)ws.send(JSON.stringify(o));else setOnline('السيرفر غير متصل. لازم تفتح اللعبة من رابط الاستضافة بعد نشر السيرفر.')}
+function createRoom(){connect();setTimeout(()=>send({type:'create',name:$('name').value.trim()||'لاعب'}),250)}
+function joinRoom(){connect();setTimeout(()=>send({type:'join',code:$('roomCode').value.trim().toUpperCase(),name:$('name').value.trim()||'لاعب'}),250)}
+function quickMatch(){connect();setTimeout(()=>send({type:'quick',name:$('name').value.trim()||'لاعب'}),250)}
+function handle(m){
+ if(m.type==='error'){setOnline(m.message);$('matchStatus').textContent=m.message;return}
+ if(m.type==='created'||m.type==='joined'||m.type==='waiting'){room=m.code;playerId=m.playerId;show('match');$('matchCode').textContent=room;$('matchStatus').textContent=m.message||'تم دخول الغرفة. ابعت الكود لصاحبك.';updatePlayers(m.players||[])}
+ if(m.type==='state'){updatePlayers(m.players||[]);$('matchStatus').textContent=m.message||'الغرفة جاهزة';if(m.started){$('matchGame').classList.remove('hidden');onlineMax=m.max||100;myTurn=m.turn===playerId;$('turnText').textContent=myTurn?'دورك!':'استنى دور الخصم';$('matchRange').textContent=`خمن الرقم من 1 إلى ${onlineMax}`}}
+ if(m.type==='result'){$('matchLog').textContent=m.message;myTurn=m.turn===playerId;$('turnText').textContent=myTurn?'دورك!':'استنى دور الخصم';}
+ if(m.type==='finished'){$('matchLog').textContent=m.message;$('turnText').textContent='انتهت المباراة';}
+}
+function updatePlayers(p){$('p1').innerHTML=(p[0]?.name||'اللاعب الأول')+'<br><span class="muted">متصل</span>';$('p2').innerHTML=(p[1]?.name||'الخصم')+'<br><span class="muted">'+(p[1]?'متصل':'بانتظار لاعب')+'</span>'}
+function sendGuess(){let n=Number($('onlineGuess').value);if(!myTurn){$('matchLog').textContent='استنى دورك الأول';return}if(!n||n<1||n>onlineMax){$('matchLog').textContent=`اكتب رقم من 1 إلى ${onlineMax}`;return}send({type:'guess',code:room,guess:n});$('onlineGuess').value=''}
+function leaveRoom(){send({type:'leave',code:room});room='';show('online')}
+show('home');connect();
+</script>
+</body></html>
